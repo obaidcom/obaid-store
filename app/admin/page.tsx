@@ -36,7 +36,7 @@ export default function AdminPage(){
  if(a?.role!=="admin"){setState("denied");return}setUser(u);setState("allowed");
  })();return()=>{active=false}},[]);
  const load=useCallback(async()=>{
-  setLoading(true);setError("");const queries:Record<Tab,()=>Promise<any>>={
+  setLoading(true);setError("");const queries:Record<Tab,()=>any>={
    overview:()=>Promise.all([supabase.from("orders").select("id,status,total,created_at"),supabase.from("products").select("id,is_active,stock_quantity")]),
    orders:()=>supabase.from("orders").select("id,order_number,user_id,customer_name,customer_email,customer_phone,governorate,district,shipping_address,notes,status,payment_method,payment_status,subtotal,shipping_cost,discount_amount,total,tracking_code,created_at").order("created_at",{ascending:false}).limit(300),
    products:()=>supabase.from("products").select("id,name,slug,description,sku,price,compare_at_price,stock_quantity,image_url,category_id,is_active,is_featured,created_at").order("created_at",{ascending:false}),
