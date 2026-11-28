@@ -58,12 +58,13 @@ export default function AdminPage(){
  },[tab,role]);
  useEffect(()=>{if(state==="allowed")void load()},[state,load]);
  async function handleSave(e: FormEvent) {e.preventDefault();setError("");setNotice("");const table=tab==="products"?"products":tab==="categories"?"categories":tab==="coupons"?"coupons":["settings","slides","appearance","notifications"].includes(tab)?"store_settings":null;if(!table)return;
+ let parsedValue=form.value;if(table==="store_settings"&&typeof form.value==="string"){try{parsedValue=JSON.parse(form.value)}catch{setError("صيغة JSON غير صحيحة. راجع البيانات قبل الحفظ.");return}}
  const payload:Row={
   ...form,
   ...(table==="products"?{price:Number(form.price),compare_at_price:form.compare_at_price===""?null:Number(form.compare_at_price),stock_quantity:Number(form.stock_quantity),is_active:!!form.is_active,is_featured:!!form.is_featured}:{}),
   ...(table==="categories"?{sort_order:Number(form.sort_order||0),is_active:!!form.is_active}:{}),
   ...(table==="coupons"?{discount_percent:Number(form.discount_percent||0),discount_amount:Number(form.discount_amount||0),minimum_order:Number(form.minimum_order||0),usage_limit:form.usage_limit===""?null:Number(form.usage_limit),is_active:!!form.is_active}:{}),
-  ...(table==="store_settings"?{value:typeof form.value==="string"?JSON.parse(form.value):form.value}:{})
+  ...(table==="store_settings"?{value:parsedValue}:{})
  };
  const settingsKey:Record<string,string>={slides:"homepage_slides",appearance:"store_theme",notifications:"announcement"};const key=tab==="settings"?editing?.key:settingsKey[tab];const q=table==="store_settings"||editing?.id?supabase.from(table).update(payload).eq(table==="store_settings"?"key":"id",table==="store_settings"?key:editing.id):supabase.from(table).insert(payload);
  const {error:saveError}=await q;if(saveError){setError(saveError.message);return}setNotice("تم حفظ التغييرات.");setEditing(null);setForm({});await load();
