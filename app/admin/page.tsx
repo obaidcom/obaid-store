@@ -63,7 +63,7 @@ export default function AdminPage(){
  };
  const q=editing?.id||(table==="store_settings"&&editing?.key)?supabase.from(table).update(payload).eq(table==="store_settings"?"key":"id",table==="store_settings"?editing.key:editing.id):supabase.from(table).insert(payload);
  const {error:e}=await q;if(e){setError(e.message);return}setNotice("تم حفظ التغييرات.");setEditing(null);setForm({});await load();
- };
+ }
  const changeOrder=async(o:Row,patch:Row)=>{setError("");const {error:e}=await supabase.from("orders").update(patch).eq("id",o.id);if(e){setError(e.message);return}setNotice("تم تحديث الطلب.");await load()};
  const toggle=async(table:string,row:Row,field:string)=>{const {error:e}=await supabase.from(table).update({[field]:!row[field]}).eq("id",row.id);if(e)setError(e.message);else{setNotice("تم تحديث الحالة.");await load()}};
  const remove=async(table:string,row:Row)=>{if(!window.confirm("هل أنت متأكد من حذف هذا العنصر؟"))return;const {error:e}=await supabase.from(table).delete().eq("id",row.id);if(e)setError(e.message);else{setNotice("تم الحذف.");await load()}};
