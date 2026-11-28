@@ -53,7 +53,7 @@ export default function AdminPage(){
   setLoading(false);
  },[tab]);
  useEffect(()=>{if(state==="allowed")void load()},[state,load]);
- const handleSave=async(e:FormEvent)=>{e.preventDefault();setError("");setNotice("");const table=tab==="products"?"products":tab==="categories"?"categories":tab==="coupons"?"coupons":tab==="settings"?"store_settings":null;if(!table)return;
+ async function handleSave(e: FormEvent) {e.preventDefault();setError("");setNotice("");const table=tab==="products"?"products":tab==="categories"?"categories":tab==="coupons"?"coupons":tab==="settings"?"store_settings":null;if(!table)return;
  const payload:Row={
   ...form,
   ...(table==="products"?{price:Number(form.price),compare_at_price:form.compare_at_price===""?null:Number(form.compare_at_price),stock_quantity:Number(form.stock_quantity),is_active:!!form.is_active,is_featured:!!form.is_featured}:{}),
