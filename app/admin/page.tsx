@@ -53,12 +53,15 @@ export default function AdminPage(){
   setLoading(false);
  },[tab]);
  useEffect(()=>{if(state==="allowed")void load()},[state,load]);
- const handleSave=async(e:FormEvent)=>{e.preventDefault();setError("");setNotice("");let table=tab==="products"?"products":tab==="categories"?"categories":tab==="coupons"?"coupons":tab==="settings"?"store_settings":null;if(!table)return;
- let payload={...form};if(table==="products"){payload.price=Number(payload.price);payload.compare_at_price=payload.compare_at_price===""?null:Number(payload.compare_at_price);payload.stock_quantity=Number(payload.stock_quantity);payload.is_active=!!payload.is_active;payload.is_featured=!!payload.is_featured}
- if(table==="categories"){payload.sort_order=Number(payload.sort_order||0);payload.is_active=!!payload.is_active}
- if(table==="coupons"){payload.discount_percent=Number(payload.discount_percent||0);payload.discount_amount=Number(payload.discount_amount||0);payload.minimum_order=Number(payload.minimum_order||0);payload.usage_limit=payload.usage_limit===""?null:Number(payload.usage_limit);payload.is_active=!!payload.is_active}
- if(table==="store_settings"){payload.value=typeof payload.value==="string"?JSON.parse(payload.value):payload.value}
- const q=editing?.id|| (table==="store_settings"&&editing?.key)?supabase.from(table).update(payload).eq(table==="store_settings"?"key":"id",table==="store_settings"?editing.key:editing.id):supabase.from(table).insert(payload);
+ const handleSave=async(e:FormEvent)=>{e.preventDefault();setError("");setNotice("");const table=tab==="products"?"products":tab==="categories"?"categories":tab==="coupons"?"coupons":tab==="settings"?"store_settings":null;if(!table)return;
+ const payload:Row={
+  ...form,
+  ...(table==="products"?{price:Number(form.price),compare_at_price:form.compare_at_price===""?null:Number(form.compare_at_price),stock_quantity:Number(form.stock_quantity),is_active:!!form.is_active,is_featured:!!form.is_featured}:{}),
+  ...(table==="categories"?{sort_order:Number(form.sort_order||0),is_active:!!form.is_active}:{}),
+  ...(table==="coupons"?{discount_percent:Number(form.discount_percent||0),discount_amount:Number(form.discount_amount||0),minimum_order:Number(form.minimum_order||0),usage_limit:form.usage_limit===""?null:Number(form.usage_limit),is_active:!!form.is_active}:{}),
+  ...(table==="store_settings"?{value:typeof form.value==="string"?JSON.parse(form.value):form.value}:{})
+ };
+ const q=editing?.id||(table==="store_settings"&&editing?.key)?supabase.from(table).update(payload).eq(table==="store_settings"?"key":"id",table==="store_settings"?editing.key:editing.id):supabase.from(table).insert(payload);
  const {error:e}=await q;if(e){setError(e.message);return}setNotice("تم حفظ التغييرات.");setEditing(null);setForm({});await load();
  };
  const changeOrder=async(o:Row,patch:Row)=>{setError("");const {error:e}=await supabase.from("orders").update(patch).eq("id",o.id);if(e){setError(e.message);return}setNotice("تم تحديث الطلب.");await load()};
