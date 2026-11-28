@@ -19,7 +19,7 @@ img{display:block;max-width:100%}
 .store-shell[data-theme="light"] .hero-stage h1{color:#152846}
 .store-shell[data-theme="light"] .hero-stage p{color:#425570}
 .store-shell[data-theme="light"] section:not(.hero-stage) article,
-.store-shell[data-theme="light"] section:not(.hero-stage)>div>div.bg-\\[\\#1b2a43\\],
+.store-shell[data-theme="light"] section:not(.hero-stage)>div>div.bg-\[\#1b2a43\],
 .store-shell[data-theme="light"] footer{color:#182944}
 .store-shell[data-theme="light"] header{background:#17428f}
 .store-shell[data-theme="light"] footer{background:#dce6f6}
@@ -31,7 +31,7 @@ img{display:block;max-width:100%}
 .store-shell[data-theme="light"] nav[aria-label="التنقل السريع"]{background:rgba(255,255,255,.96);color:#465873}
 .store-shell[data-theme="light"] .hero-stage .rounded-3xl{background:rgba(20,43,80,.08)}
 .store-shell[data-theme="light"] footer p,.store-shell[data-theme="light"] footer a,.store-shell[data-theme="light"] footer button{color:#435570}
-.store-shell[data-theme="light"] .bg-\\[\\#1b2a43\\] {background:#fff}
+.store-shell[data-theme="light"] .bg-\[\#1b2a43\] {background:#fff}
 
 
 /* Obaid Store vivid-gloss visual system and reliable theme switching */
@@ -175,7 +175,7 @@ img{display:block;max-width:100%}
 .store-shell[data-theme="light"] .store-drawer{background:#f8faff;color:#1d2c4b;border-color:#dce3f5}
 .store-shell[data-theme="light"] .store-drawer .border-b{border-color:#dce3f5}
 .store-shell[data-theme="light"] .store-drawer input{color:#1d2c4b}
-.store-shell[data-theme="light"] .store-drawer .bg-\\[\\#1b2a43\\]{background:#eaf0fc;color:#263958}
+.store-shell[data-theme="light"] .store-drawer .bg-\[\#1b2a43\]{background:#eaf0fc;color:#263958}
 .store-shell[data-theme="light"] .store-drawer .text-slate-400,.store-shell[data-theme="light"] .store-drawer .text-slate-500{color:#61708b}
 @media(max-width:767px){
  .store-shell .benefit-tile{gap:8px;padding:11px 9px;border-radius:15px}
