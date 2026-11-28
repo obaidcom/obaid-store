@@ -66,7 +66,7 @@ export default function AdminPage(){
   ...(table==="coupons"?{discount_percent:Number(form.discount_percent||0),discount_amount:Number(form.discount_amount||0),minimum_order:Number(form.minimum_order||0),usage_limit:form.usage_limit===""?null:Number(form.usage_limit),is_active:!!form.is_active}:{}),
   ...(table==="store_settings"?{value:parsedValue}:{})
  };
- const settingsKey:Record<string,string>={slides:"homepage_slides",appearance:"store_theme",notifications:"announcement"};const key=tab==="settings"?editing?.key:settingsKey[tab];const q=table==="store_settings"||editing?.id?supabase.from(table).update(payload).eq(table==="store_settings"?"key":"id",table==="store_settings"?key:editing.id):supabase.from(table).insert(payload);
+ const settingsKey:Record<string,string>={slides:"homepage_slides",appearance:"store_theme",notifications:"announcement"};const key=tab==="settings"?editing?.key:settingsKey[tab];const q=table==="store_settings"||editing?.id?supabase.from(table).update(payload).eq(table==="store_settings"?"key":"id",table==="store_settings"?key:editing?.id):supabase.from(table).insert(payload);
  const {error:saveError}=await q;if(saveError){setError(saveError.message);return}setNotice("تم حفظ التغييرات.");setEditing(null);setForm({});await load();
  }
  const changeOrder=async(o:Row,patch:Row)=>{setError("");const {error:e}=await supabase.from("orders").update(patch).eq("id",o.id);if(e){setError(e.message);return}setNotice("تم تحديث الطلب.");await load()};
