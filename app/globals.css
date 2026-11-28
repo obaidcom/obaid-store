@@ -255,3 +255,12 @@ img{display:block;max-width:100%}
 .store-shell[data-theme="light"] .hero-reflection:after{background:linear-gradient(to bottom,rgba(237,244,255,.12),rgba(237,244,255,.86))}
 @media(max-width:767px){.store-shell .hero-reflection{height:42px}}
 @media(prefers-reduced-motion:reduce){.store-shell .hero-slide-image{animation:none}}
+
+/* Admin-controlled storefront palette */
+.store-shell{background-color:var(--store-background)!important;color:var(--store-text)!important}
+.store-shell .store-primary-bg{background:var(--store-primary)!important}
+.store-shell .store-secondary-bg{background:var(--store-secondary)!important}
+.store-shell .store-hero{background:linear-gradient(125deg,color-mix(in srgb,var(--store-primary) 28%,var(--store-background)),var(--store-background))!important}
+.store-shell .product-card{background:linear-gradient(145deg,var(--store-surface),var(--store-background))!important}
+.store-shell[data-theme="light"]{background:color-mix(in srgb,var(--store-background) 10%,#fff)!important;color:#182747!important}
+.store-shell[data-theme="light"] .product-card{background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--store-surface) 8%,#fff))!important}
