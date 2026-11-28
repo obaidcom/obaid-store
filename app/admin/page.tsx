@@ -54,7 +54,7 @@ export default function AdminPage(){
  },[tab]);
  useEffect(()=>{if(state==="allowed")void load()},[state,load]);
  const handleSave=async(e:FormEvent)=>{e.preventDefault();setError("");setNotice("");let table=tab==="products"?"products":tab==="categories"?"categories":tab==="coupons"?"coupons":tab==="settings"?"store_settings":null;if(!table)return;
- const payload={...form};if(table==="products"){payload.price=Number(payload.price);payload.compare_at_price=payload.compare_at_price===""?null:Number(payload.compare_at_price);payload.stock_quantity=Number(payload.stock_quantity);payload.is_active=!!payload.is_active;payload.is_featured=!!payload.is_featured}
+ let payload={...form};if(table==="products"){payload.price=Number(payload.price);payload.compare_at_price=payload.compare_at_price===""?null:Number(payload.compare_at_price);payload.stock_quantity=Number(payload.stock_quantity);payload.is_active=!!payload.is_active;payload.is_featured=!!payload.is_featured}
  if(table==="categories"){payload.sort_order=Number(payload.sort_order||0);payload.is_active=!!payload.is_active}
  if(table==="coupons"){payload.discount_percent=Number(payload.discount_percent||0);payload.discount_amount=Number(payload.discount_amount||0);payload.minimum_order=Number(payload.minimum_order||0);payload.usage_limit=payload.usage_limit===""?null:Number(payload.usage_limit);payload.is_active=!!payload.is_active}
  if(table==="store_settings"){payload.value=typeof payload.value==="string"?JSON.parse(payload.value):payload.value}
